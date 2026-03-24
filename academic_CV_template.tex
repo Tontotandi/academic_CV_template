@@ -1,0 +1,201 @@
+% !TeX program = xelatex
+% !BIB TS-program = biber
+% !TeX encoding = UTF-8
+% !TeX spellcheck = en_US
+% !TeX root = academic_CV_template.tex
+
+\documentclass[a4paper,10pt]{article}
+
+%---Packages
+\usepackage{lmodern}
+\usepackage{wrapfig}
+\usepackage{marvosym}
+\usepackage{fontspec} 						%for loading fonts
+\usepackage{xunicode,xltxtra,url,parskip}	%other packages for formatting
+\RequirePackage{color,graphicx}
+\usepackage[usenames,dvipsnames]{xcolor}
+%\usepackage[big]{layaureo} 				%better formatting of the A4 page
+\usepackage{fullpage}						%an alternative to Layaureo
+\usepackage{titlesec}						%custom \section
+\usepackage{braket}
+
+%---My Publications
+\usepackage[bibstyle=verbose]{biblatex}						%bibliography package backend Biber
+\bibliography{my_publications.bib}
+\ExecuteBibliographyOptions{
+	bibencoding=utf8,
+	sorting = ynt,
+	maxcitenames=1,
+	mincitenames=1,
+	maxbibnames=5,
+	minbibnames=4,
+	uniquename=full,
+	ibidtracker=strict,
+	uniquelist=minyear,
+	labeldate=true,
+	clearlang=true,
+	hyperref=true,
+	isbn=false,
+	eprint=false,
+	url=false,
+	arxiv=pdf,
+}
+\setlength\bibitemsep{1\baselineskip}
+\setlength{\bibhang}{0pt}
+
+
+%---CV timeline tab
+\usepackage{array}
+
+\usepackage{ragged2e}
+\newcolumntype{R}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcommand{\tablengthA}{2.5cm}
+\newcommand{\tablengthB}{12.8cm}
+
+%---Setup hyperref package, and colours for links
+\usepackage{hyperref}
+\hypersetup{colorlinks,breaklinks,urlcolor=Cerulean, linkcolor=Cerulean}
+
+%---color
+\definecolor{DarkPurple}{RGB}{56,0,90}
+
+%---Fonts
+\defaultfontfeatures{Mapping=tex-text}
+%\setmainfont[
+%SmallCapsFont = Fontin-SmallCaps.otf,
+%BoldFont = Fontin-Bold.otf,
+%ItalicFont = Fontin-Italic.otf
+%]
+%{Fontin.otf}
+\font\fb=''[cmr10]'' %for use with \LaTeX command
+\usepackage{fix-cm}
+\makeatletter
+\newcommand\HUGE{\@setfontsize\Huge{30}{35}}
+\makeatother
+
+%---CV Sections
+\titleformat{\section}{\color{DarkPurple}\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{4pt}{4pt}
+\let\oldtitleline\titleline
+\renewcommand{\titleline}{\oldtitleline*}
+
+%---Set pagelayout
+\usepackage[absolute]{textpos}
+\setlength{\TPHorizModule}{30mm}
+\setlength{\TPVertModule}{\TPHorizModule}
+\textblockorigin{2mm}{0.65\paperheight}
+\setlength{\parindent}{0 pt}
+\pagestyle{empty} % non-numbered pages
+
+\begin{document}
+%---TITLE------------------------------------------------------------------
+\begin{wrapfigure}{r}{5.6 cm} %this figure will be at the right
+%	\raggedright
+	\vspace{0.9cm}
+	\includegraphics[width=3.2cm]{portrait.jpg}
+\end{wrapfigure}
+\par{
+	\centering
+    {\hspace{5.2cm} \HUGE Human Person} %Curriculum~Vit\ae~of
+    \bigskip
+\par}
+
+%---SECTIONS---------------------------------------------------------------
+\setlength{\titlewidth}{0.74\textwidth}
+\section{Personal Data}
+\begin{tabular}{rl}
+    \textsc{Birthday:}  & Salzburg, Austria; 27.01.1756\\
+    \textsc{Address:}   & Getreidegasse 9, 5020 Salzburg, Austria\\
+    \textsc{Mobile:}	& +43~000~1234~567\\
+%    \textsc{Phone:}     & +43~1~12345678 (office)\\
+    \textsc{LinkedIn:} 	& \url{www.linkedin.com/in/-xxx}\\
+    \textsc{      }     & \href{mailto:human@email.at}{human@email.at}\\
+    \vspace{3mm}
+\end{tabular}
+
+\setlength{\titlewidth}{\textwidth}
+\section{Education}
+\begin{tabular}{R{\tablengthA}|L{\tablengthB}}
+	2021 - 2026 & \textbf{School of Life}, \textsc{University of Life}; Vienna\\
+	& Thesis: ``Learning everything I know bz watching Online Videos''  | \small advisor: Some \textsc{Dude}\\
+	\multicolumn{2}{c}{} \\
+\
+\end{tabular}
+
+\section{Work Experience}
+\begin{tabular}{R{\tablengthA}|L{\tablengthB}}
+
+	2020 - 2021 & \textbf{None}, \textsc{Not doing any Work}; Vienna\\
+	& being lazy\\
+	\multicolumn{2}{c}{} \\
+
+\end{tabular}
+
+\section{Volunteering}
+\begin{tabular}{R{\tablengthA}|L{\tablengthB}}
+	since 2022 & \textbf{Playing tricks}, \textsc{Tommi and Anika}; Vienna\\
+	& once a week playing a trick\\
+	\multicolumn{2}{c}{} \\
+
+
+\end{tabular}
+
+\nocite{*}
+\printbibliography[title={Publications}]
+
+\section{Languages}
+\begin{tabular}{rl}
+	\textsc{German:}&Mother-tongue\\
+	\textsc{English:}&Fluent (C2)\\
+\end{tabular}
+
+\section{Skills}
+\begin{tabular}{rl}
+	Technical: & screwing around
+	\vspace{2mm}
+
+	\\Programming Languages: & Python
+	\vspace{2mm}
+
+	\\Office: & {\fb \LaTeX} {\setmainfont[SmallCapsFont=Fontin-SmallCaps.otf]{Fontin.otf}, Microsoft Office}, Open Office, Git
+	\vspace{2mm}
+
+	\\Soft skills: & helping people\\
+
+	\vspace{2mm}
+
+	\\Miscellaneous: & blaster’s certificate of competence
+\end{tabular}
+
+\section{Interests and Activities}
+\begin{itemize}
+	\item{physics}
+	\item{hand crafting}
+\end{itemize}
+
+\section{Conferences and Events}
+\begin{tabular}{R{\tablengthA}|L{\tablengthB}}
+	October 2025 & \textbf{Fancy Conference}, Titti Kaka Land, Südsee\\
+	& poster:''Living with Pirates as an Inter-sectional Feminism Experiment''\\
+	\multicolumn{2}{c}{} \\
+
+\end{tabular}
+
+\section{Awards and Distinctions}
+\begin{tabular}{R{\tablengthA}|L{\tablengthB}}
+	2008 - 2009 & \textbf{Who is a good Human?}; Salzburg\\
+	& being awesome\\
+\end{tabular}
+
+\section{References}
+\begin{itemize}
+	\item{\textbf{Univ.Prof. Dipl.-Phys. Dr.rer.nat. Pippi \textsc{Langstrumpf}}; Thesis Supervisor\\
+	\begin{tabular}{rl}
+		\textsc{Address:}	& Villakunterbunt 1, 1010 Wien, Austria\\
+		\textsc{Web-page:}  & \url{https://www.pippiLangstrumpf.at/}\\
+		\textsc{Phone:}     & +43~1~123~45678\\
+		\textsc{Email:}     & \href{mailto:3mal3@macht6.ac.at}{3mal3@macht6.ac.at}
+	\end{tabular}}
+\end{itemize}
+\end{document}
